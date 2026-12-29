@@ -355,6 +355,28 @@ textarea{width:100%;border:0;background:repeating-linear-gradient(transparent 0 
 .pbtns button.pri{background:var(--accent);color:#fff;border-color:transparent;font-weight:800}
 .pbtns button:disabled{opacity:.5}
 @supports (-webkit-touch-callout:none){.fl input[type=date]{-webkit-appearance:none;appearance:none;min-height:42px;text-align:left}}
+/* ---------- 전체 PDF: 앱 화면 모양, 큰 글씨 ---------- */
+.px{padding:0}.px .pn{bottom:12px;font-size:13px}
+.pxh{background:#929a9f;color:#fff;padding:0 18px;height:102px}
+.pxh div{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.pxh div span{background:#fde7ae;color:#2b2523;font-weight:700;font-size:16px;line-height:22px;text-align:center;padding:8px 0 9px;border-radius:0 0 12px 12px}.pxh div .on{background:#fff}
+.pxh p{margin:5px 0 0;display:flex;align-items:flex-end;gap:14px}.pxh p b{font:400 48px/1 "Nanum Myeongjo",serif}.pxh p i{font-style:normal;font-size:19px;font-weight:700;line-height:1.35;padding-bottom:4px}
+.px .pxi{font-size:19px;line-height:1.5;margin:10px 18px 0}.px .pxi.cd{background:#fff;border:1px solid #e8d9d3;border-radius:14px;padding:8px 16px 14px}
+.px h3{font-size:18px;padding:12px 0 4px}.pxd{padding:14px 0 4px;font-size:16px}.pxd b{font-size:22px}.pxt{padding:2px 0}.pxt b{font-size:16px}
+.pxr{grid-template-columns:62px 1fr auto;padding:7px 0}.pxr em{font-size:17px}.pxb{padding:9px 0}.pxb i{width:60px;height:82px}
+.pk{background:#fff;border:solid #e8d9d3;border-width:0 1px;padding:0 14px}.pk.a{border-top-width:1px;border-radius:14px 14px 0 0;padding:0 0 4px}.pk.z{border-bottom-width:1px;border-radius:0 0 14px 14px;padding-bottom:8px;margin-bottom:10px}.pk.a.z{border-radius:14px;padding-bottom:12px}
+.pkh{background:#e9ebec;border-radius:13px 13px 0 0;display:flex;align-items:center;gap:10px;padding:2px 14px;height:42px}.pkh b{font:400 34px/38px "Nanum Myeongjo",serif}.pkh span{font-size:18px;font-weight:700}.pkh em{font-style:normal;font-size:16px;color:#8a7f7a;margin-left:auto;display:flex;align-items:center;gap:6px}.pkh .hd{color:#e0434a}
+.pkb{display:flex;gap:14px;padding:10px 14px 0}.pkb>div{flex:1;min-width:0}.pkp{flex:none;width:150px;height:150px;border-radius:12px;background:#f8edea center/cover}
+.pkf{background:#f8edea;border-radius:8px;padding:3px 10px;margin-bottom:5px}.pkf b{color:#d36949;font-size:15px;margin-right:8px}
+.pkt{display:flex;gap:9px;align-items:flex-start;padding:2px 0}.pkt svg{flex:none;width:23px;height:23px;margin-top:3px}.pkt.d span{color:#8a7f7a;text-decoration:line-through}.pkt span{min-width:0;overflow-wrap:anywhere}
+.pks{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}.pks span{border-radius:999px;padding:2px 11px 3px;font-size:15px;color:#fff;font-weight:700}
+.pkd{font:27px/31px "Nanum Pen Script",cursive;padding-top:6px;padding-bottom:0}.pkd.z{padding-bottom:8px}.pkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.pkl b{color:#8a7f7a;font-size:16px;margin-right:8px}
+.pxc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.pxc .h{text-align:center;font-size:16px;color:#8a7f7a}.pxc .c{position:relative;height:86px;border-radius:9px;border:1px solid #e8d9d3;background:#f8edea center/cover;padding:2px 5px;font-size:17px;line-height:22px;overflow:hidden}
+.pxc .o{opacity:.35}.pxc .red>b{color:#e0434a}.pxc b{font-weight:700}.pxc .f>b{color:#fff;background:rgba(43,37,35,.55);border-radius:6px;padding:0 5px;margin-left:-3px}
+.pxc em{display:block;font-style:normal;font-size:12px;line-height:16px;color:#d36949;font-weight:700;white-space:nowrap;overflow:hidden}.pxc .f em{background:rgba(255,255,255,.88);border-radius:4px;padding:0 3px;margin:1px -2px 0}.pxc .rg{position:absolute;right:3px;bottom:3px;width:24px;height:24px}.pxc svg{display:block;width:24px;height:24px}
+.pxg{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;color:#8a7f7a;padding-top:8px}.pxg b{color:#2b2523;font-size:22px;margin-right:6px}
+.pkt .bx{flex:none;width:20px;height:20px;margin:5px 1px 0 2px;border:2px solid #a787be;border-radius:6px;background:#fff}
 </style>
 </head>
 <body>
@@ -1174,17 +1196,29 @@ function pxText(label,s){s=String(s||'').trim();if(!s)return [];const out=[];s.s
  return out.map((l,i)=>`<div class="pxt">${i||!label?'':`<b>${esc(label)}</b>`}${esc(l)||'&nbsp;'}</div>`)}
 const pxRow=(a,b,c='')=>`<div class="pxr"><b>${a}</b><span>${b}</span><em>${c}</em></div>`,pxH=t=>`<h3>${esc(t)}</h3>`;
 function pxNotes(k){const N=lst(k).notes||{};return PXN[k].flatMap(([f,l])=>pxText(l,N[f]))}
-function pxDay(k){const d=days[k],s=stats(k),T=[...(d.top||[]),...(d.todo||[])].filter(x=>x&&(x.t||'').trim()),H=settings.habits.filter((_,i)=>(d.habits||[])[i]),R=lst('l_plan').items.filter(x=>x.g==='day'&&(d.rt||{})[x.id]).map(x=>x.t),mood=d.mood>=0?MOODS[d.mood][0]:'';
- const B=[...pxText('집중',d.focus),...T.map(x=>`<div class="pxt">${x.d?'☑':'☐'} ${esc(x.t)}</div>`),...pxText('매일 할 일',R.join(', ')),...pxText('습관',H.join(', ')),...pxText('일기',d.diary),...pxText('나를 위해',d.cp),...pxText('셀프케어',d.cn),...pxText('감사',d.ct)];
- if(d.photo&&photoUrl(d.photo))B.push(`<div class="pxp" style="background-image:url('${esc(photoUrl(d.photo))}')"></div>`);
- if(!B.length&&!mood)return [];const w=parse(k);return [`<div class="pxd"><b>${w.getMonth()+1}.${w.getDate()} ${DOW[w.getDay()]}</b>${esc([HOL[k],s.total?`할 일 ${s.n} / ${s.total}`:'',mood&&'기분 '+mood].filter(Boolean).join(' · '))}</div>`,...B]}
+/* 전체 PDF의 하루: 앱의 오늘 화면처럼 사진·할 일·기분·습관·일기를 한 카드에 담아요 */
+const pkBox=on=>!on?'<i class="bx"></i>':`<svg viewBox="-1 -1 23 23" width="23" height="23"><rect x="1" y="1" width="19" height="19" rx="5" fill="${on?'#a787be':'#fff'}" stroke="#a787be" stroke-width="1.6"/>${on?'<path d="M5 11l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4"/>':''}</svg>`;
+function pkCut(s,n){const out=[];String(s||'').trim().split(/\n/).forEach(l=>{while(l.length>n){const i=l.lastIndexOf(' ',n),j=i>n*.6?i:n;out.push(l.slice(0,j));l=l.slice(j).trim()}out.push(l)});return out}
+function pxDay(k){const d=days[k],s=stats(k),T=[...(d.top||[]),...(d.todo||[])].filter(x=>x&&(x.t||'').trim()),R=lst('l_plan').items.filter(x=>x.g==='day'&&(d.rt||{})[x.id]).map(x=>({t:x.t,d:true})),H=settings.habits.map((h,i)=>[h,i]).filter(([,i])=>(d.habits||[])[i]),mood=d.mood>=0&&MOODS[d.mood],pic=d.photo&&photoUrl(d.photo),w=parse(k),A=[...T,...R];
+ const row=x=>`<div class="pkt${x.d?' d':''}">${pkBox(x.d)}<span>${esc(x.t)}</span></div>`,ex=[['나를 위해',d.cp],['셀프케어',d.cn],['감사',d.ct]].filter(x=>(x[1]||'').trim());
+ if(!A.length&&!H.length&&!mood&&!pic&&!(d.focus||'').trim()&&!(d.diary||'').trim()&&!ex.length)return [];
+ const n=pic?((d.focus||'').trim()?3:4):8,hab=H.length?`<div class="pks">${H.map(([h,i])=>`<span style="background:${PASTEL_D[i%6]}">${esc(h)}</span>`).join('')}</div>`:'',foc=(d.focus||'').trim()?`<div class="pkf"><b>Focus</b>${esc(bkS(d.focus,60))}</div>`:'';
+ const red=w.getDay()%6===0||HOL[k],body=foc+(A.length?`<div class="${pic?'':'pkg'}">${A.slice(0,n).map(row).join('')}</div>`:'')+(pic?'':hab);
+ const B=[['a',`<div class="pkh"><b${red?' class="hd"':''}>${w.getDate()}</b><span${red?' class="hd"':''}>${DOW[w.getDay()]}요일${HOL[k]?' · '+HOL[k]:''}</span><em>${s.total?`${s.n} / ${s.total}`:''}${mood?face(d.mood,30)+mood[0]:''}</em></div>${pic||body?`<div class="pkb">${pic?`<i class="pkp" style="background-image:url('${esc(pic)}')"></i>`:''}<div>${body}</div></div>`:''}`],
+  ...A.slice(n).map(x=>['',row(x)]),...(pic&&hab?[['',hab]]:[]),...pkCut(d.diary,300).filter((x,i,a)=>x||a.length>1).map(l=>['pkd',esc(l)||'&nbsp;']),...ex.flatMap(([l,t])=>pkCut(t,300).map((x,i)=>['pkl',(i?'':`<b>${l}</b>`)+esc(x)]))];
+ return [B.map(([c,h],i)=>`<div class="pk ${c}${i===B.length-1?' z':''}">${h}</div>`)]}
+function pxMonth(y,m){const first=new Date(y,m,1),st=addD(first,-first.getDay()),rows=addD(st,35).getMonth()===m?6:5;let c='',a=0,b=0,ph=0;
+ for(let i=0;i<rows*7;i++){const dd=addD(st,i),k=key(dd),inm=dd.getMonth()===m;if(!inm){c+=`<div class="c o"><b>${dd.getDate()}</b></div>`;continue}
+  const d=day(k),s=stats(k),pic=d.photo&&photoUrl(d.photo),g=gEv(k).slice().sort((p,q)=>p.r-q.r),p=s.total?s.n/s.total:0,E=[...(HOL[k]?[HOL[k]]:[]),...g.map(v=>v.t)];if(s.total)b++;if(s.total&&s.n===s.total)a++;if(d.photo)ph++;
+  c+=`<div class="c${pic?' f':''}${dd.getDay()%6===0||HOL[k]?' red':''}"${pic?` style="background-image:url('${esc(pic)}')"`:''}><b>${dd.getDate()}</b>${E.slice(0,2).map(t=>`<em>${esc(bkS(t,9))}</em>`).join('')}${s.total?`<i class="rg"><svg width="24" height="24" viewBox="0 0 24 24"><g transform="translate(1 1)"><circle cx="11" cy="11" r="10" fill="#fff"/><circle cx="11" cy="11" r="7.5" fill="none" stroke="#e9ddf0" stroke-width="4"/>${p?`<circle cx="11" cy="11" r="7.5" fill="none" stroke="#a787be" stroke-width="4" stroke-dasharray="${(p*47.12).toFixed(1)} 48" transform="rotate(-90 11 11)"/>`:''}</g></svg></i>`:''}</div>`}
+ return `<div class="pxc">${DOW.map(x=>`<div class="h">${x}</div>`).join('')}${c}</div><div class="pxg"><span><b>${a}</b>다 한 날</span><span><b>${b}</b>기록한 날</span><span><b>${ph}</b>사진</span></div>`}
 /* repeating events are written once a month, the others by date */
-function pxEvents(y,m){const W={},O=[],nd=new Date(y,m+1,0).getDate();for(let i=1;i<=nd;i++){const dt=new Date(y,m,i),k=key(dt);if(HOL[k])O.push(pxRow(`${i} ${DOW[dt.getDay()]}`,esc(HOL[k])));gEv(k).forEach(v=>{const t=v.all?'':v.s+(v.e?'~'+v.e:'');if(v.r){const q=t+'|'+v.t;(W[q]=W[q]||new Set()).add((dt.getDay()+6)%7)}else O.push(pxRow(`${i} ${DOW[dt.getDay()]}`,esc(v.t),t))})}
+function pxEvents(y,m){const W={},O=[],nd=new Date(y,m+1,0).getDate();for(let i=1;i<=nd;i++){const dt=new Date(y,m,i),k=key(dt);gEv(k).forEach(v=>{const t=v.all?'':v.s+(v.e?'~'+v.e:'');if(v.r){const q=t+'|'+v.t;(W[q]=W[q]||new Set()).add((dt.getDay()+6)%7)}else O.push(pxRow(`${i} ${DOW[dt.getDay()]}`,esc(v.t),t))})}
  return [...Object.entries(W).map(([q,s])=>{const j=q.indexOf('|');return pxRow('매주',`${[...s].sort().map(i=>DOW[(i+1)%7]).join('')} · ${esc(q.slice(j+1))}`,q.slice(0,j))}),...O]}
-function pxSecs(y,m){const one=m!=null,ms=one?[m]:Array.from({length:12},(_,i)=>i),pre=one?`${y}-${pad(m+1)}`:String(y),S=[],add=(t,b)=>{if(b.length)S.push([t,b])},YN=lst('l_year').notes||{};
+function pxSecs(y,m){const one=m!=null,ms=one?[m]:Array.from({length:12},(_,i)=>i),pre=one?`${y}-${pad(m+1)}`:String(y),S=[],add=(t,b,g,n)=>{if(b.length)S.push([t,b,g,n])},YN=lst('l_year').notes||{};
  add('목표',[...(one?[]:[0,1,2].flatMap(i=>pxText(`올해 ${i+1}`,YN[`y${y}-${i}`]))),...ms.flatMap(i=>pxText(`${i+1}월`,YN[`g${y}-${i}`]))]);
+ ms.forEach(i=>{const D=Object.keys(days).filter(k=>k.startsWith(`${y}-${pad(i+1)}`)).sort().flatMap(pxDay);if(one||D.length)add(`${y}년 ${i+1}월`,[pxMonth(y,i)],'월간',i+1);add(`${y}년 ${i+1}월 하루 기록`,D,'하루',i+1)});
  add('일정',ms.flatMap(i=>{const r=pxEvents(y,i);return r.length?[pxH(`${i+1}월`),...r]:[]}));
- add('하루 기록',Object.keys(days).filter(k=>k.startsWith(pre)).sort().flatMap(pxDay));
  const P=lst('l_plan').items.filter(x=>(x.t||'').trim()&&(x.g!=='did'||!x.m||x.m.startsWith(pre)));add('할 일 목록',Object.keys(PL).flatMap(g=>{const L=P.filter(x=>x.g===g);return L.length?[pxH(PL[g][0]),...L.map(x=>`<div class="pxt">${g==='day'?'·':(x.d?'☑':'☐')} ${esc(x.t)}</div>`)]:[]}));
  const F=ACAD.filter(([f])=>!['name','days','s','e','time','from','to','star','ast'].includes(f)),qn=Object.fromEntries(qaAll().map(([q,t])=>[q,t]));
  add('학원',[...lst('l_academy').items.filter(it=>(it.name||'').trim()&&(!one||it.ast==='다니는 중')).flatMap(it=>[`<div class="pxd"><b>${esc(it.name)}</b>${esc([it.ast,'★'.repeat(+it.star||0)].filter(Boolean).join(' · '))}</div>`,...pxText('기간',acTerm(it)),...pxText('요일·시간',acWhen(it)),...F.flatMap(([f,l])=>pxText(l,it[f])),...Object.entries(it.qa||{}).filter(([q,v])=>qn[q]&&v&&(v.a||'').trim()).flatMap(([q,v])=>pxText(qn[q],v.a))]),...(one?[]:pxNotes('l_academy'))]);
@@ -1195,8 +1229,14 @@ function pxSecs(y,m){const one=m!=null,ms=one?[m]:Array.from({length:12},(_,i)=>
  add('모아 둔 링크',lst('l_links').items.filter(x=>pxUrl(x.u)&&(!one||(x.k||'').startsWith(pre))).map(x=>`<div class="pxt"><a href="${esc(x.u)}">${esc(bkS(x.t||x.u,60))}</a>${x.c?` <small>${esc(x.c)}</small>`:''}${x.m?`<br>${esc(bkS(x.m,200))}`:''}<br><small>${esc(bkS(x.u,70))}</small></div>`));
  if(!one)add(`${y}년 끄적끄적`,pxText('',YN['free'+y]));return S}
 /* fill pages by measuring; a heading never stays alone at the foot of a page */
-function pxFlow(box,S){const P=[];S.forEach(([t,B])=>{let c=null;const open=n=>{const e=document.createElement('div');e.className='bp px';e.innerHTML=`<h2>${esc(t)}${n?' <small>이어서</small>':''}</h2><div class="pxi"></div>`;box.replaceChildren(e);P.push(e);c=e.lastChild};open(0);
-  const full=()=>c.offsetTop+c.offsetHeight>734;B.forEach(h=>{c.insertAdjacentHTML('beforeend',h);if(!full()||c.children.length<2)return;const mv=[c.lastChild];let p=mv[0].previousElementSibling;if(p&&/^H3$/.test(p.tagName)||p&&p.className==='pxd')mv.unshift(p);if(mv.length===c.children.length)return;open(1);mv.forEach(x=>c.append(x))})});box.replaceChildren();return P}
+/* 앱 화면처럼 위에 탭이 있는 쪽. 하루(배열)는 되도록 한 쪽에 통째로, 한 쪽보다 길 때만 나눠요 */
+const PXT=['월간','하루','학원','교육비','독서','더보기'],PXG={'월간':'월간','하루':'하루','학원':'학원','수업·진도와 시험':'학원','교육비':'교육비','독서':'독서'};
+function pxFlow(box,S,y){const P=[];S.forEach(([t,B,g,big])=>{let c=null;const tab=PXG[g||t]||'더보기';
+ const open=n=>{const e=document.createElement('div');e.className='bp px';e.innerHTML=`<div class="pxh"><div>${PXT.map(x=>`<span${x===tab?' class="on"':''}>${x}</span>`).join('')}</div><p><b>${big||y}</b><i>${esc(t)}${n?' (이어서)':''}</i></p></div><div class="pxi${g?'':' cd'}"></div>`;box.replaceChildren(e);P.push(e);c=e.lastChild};open(0);
+ const full=()=>c.offsetTop+c.offsetHeight>764;
+ const put=h=>{c.insertAdjacentHTML('beforeend',h);if(!full()||c.children.length<2)return;const mv=[c.lastChild];let p=mv[0].previousElementSibling;if(p&&(p.tagName==='H3'||p.className==='pxd'))mv.unshift(p);if(mv.length===c.children.length)return;open(1);mv.forEach(x=>c.append(x))};
+ B.forEach(h=>{if(!Array.isArray(h))return put(h);const n=c.children.length,cut=()=>{while(c.children.length>n0)c.lastChild.remove()};let n0=n;c.insertAdjacentHTML('beforeend',h.join(''));if(!full())return;cut();if(n){open(1);n0=0;c.insertAdjacentHTML('beforeend',h.join(''));if(!full())return;cut()}h.forEach(put)})});
+ box.replaceChildren();return P}
 /* months of Google events that were not opened yet */
 async function pxCal(y,ms){if(!gc||!gCals)return true;let ok=true;for(const m of ms){const mk=`${y}-${pad(m+1)}`,M=gM[mk]||{},n=new Date(y,m+1,1);for(const c of gCals){if(M[c.id])continue;try{const q={calendarId:c.id,startTime:`${mk}-01T00:00:00`,endTime:`${key(n)}T00:00:00`,orderBy:'startTime',pageSize:250,timeZone:GTZ};let evs=[],pt='';for(let i=0;i<9;i++){const p=(await gc.callTool(GS,'list_events',pt?{...q,pageToken:pt}:q)).payload||{};evs=evs.concat(p.events||[]);pt=p.nextPageToken;if(!pt)break}(gM[mk]=gM[mk]||{})[c.id]=gRows(mk,c,evs)}catch(e){return false}}}return ok}
 const pxSay=t=>{px.msg=t;const m=$('pxMsg');if(m)m.textContent=t};
@@ -1209,7 +1249,7 @@ async function pxMake(){if(px.busy||bkBusy)return;
   pxSay('일정을 모으는 중이에요…');const cal=await pxCal(y,m==null?Array.from({length:12},(_,i)=>i):[m]);
   box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:560px;z-index:-1';document.body.appendChild(box);
   const S=pxSecs(y,m);if(!S.length){pxSay('이 기간에는 적은 기록이 없어요.');return}
-  const cv0=document.createElement('div');cv0.innerHTML=bkPages(y)[0];const P=[cv0.firstElementChild,...pxFlow(box,S)],pdf=new window.jspdf.jsPDF({unit:'mm',format:'a5',compress:true}),q=148/560;
+  const cv0=document.createElement('div');cv0.innerHTML=bkPages(y)[0];const P=[cv0.firstElementChild,...pxFlow(box,S,y)],pdf=new window.jspdf.jsPDF({unit:'mm',format:'a5',compress:true}),q=148/560;
   for(let i=0;i<P.length;i++){pxSay(`PDF를 만드는 중이에요 (${i+1} / ${P.length}쪽). 화면을 켜 두세요.`);box.replaceChildren(P[i]);if(i)P[i].insertAdjacentHTML('beforeend',`<div class="pn">${i+1}</div>`);
    const urls=[...P[i].querySelectorAll('[style*="url"]')].map(e=>(e.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)||[])[1]).filter(Boolean);await Promise.all(urls.map(u=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=u})));
    const c=await window.html2canvas(P[i],{scale:2,useCORS:true,backgroundColor:'#faf9f5',logging:false,ignoreElements:h2cSkip});if(i)pdf.addPage('a5');pdf.addImage(c.toDataURL('image/jpeg',.88),'JPEG',0,0,148,210,undefined,'FAST');c.width=c.height=0;
